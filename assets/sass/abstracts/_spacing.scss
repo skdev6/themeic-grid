@@ -1,0 +1,17 @@
+@use "sass:map";
+@use 'variables' as *; 
+@each $key, $space in $spacers {
+
+  .#{$prefix}m-#{$key} { margin: $space important(); }
+  .#{$prefix}p-#{$key} { padding: $space important(); }
+
+  .#{$prefix}mt-#{$key} { margin-top: $space important(); }
+  .#{$prefix}mb-#{$key} { margin-bottom: $space important(); }
+  .#{$prefix}ms-#{$key} { margin-left: $space important(); }
+  .#{$prefix}me-#{$key} { margin-right: $space important(); }
+
+  .#{$prefix}pt-#{$key} { padding-top: $space important(); }
+  .#{$prefix}pb-#{$key} { padding-bottom: $space important(); }
+  .#{$prefix}ps-#{$key} { padding-left: $space important(); }
+  .#{$prefix}pe-#{$key} { padding-right: $space important(); }
+}

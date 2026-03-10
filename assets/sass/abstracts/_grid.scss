@@ -1,0 +1,50 @@
+@use "sass:math";
+@use 'variables' as *;
+.#{$prefix}container {
+  width: 100%;
+    max-width: $container-width;
+  margin-right: auto;
+  margin-left: auto;
+  padding-left: calc(#{$grid-gutter} * .5);
+  padding-right: calc(#{$grid-gutter} * .5);
+}
+
+.#{$prefix}row {
+  display: flex;
+  flex-wrap: wrap;
+  margin-left: calc(-#{$grid-gutter} * .5);
+  margin-right: calc(-#{$grid-gutter} * .5);
+}
+
+.#{$prefix}row > * {
+  padding-left: calc(#{$grid-gutter} * .5);
+  padding-right: calc(#{$grid-gutter} * .5);
+}
+
+.#{$prefix}col {
+  flex: 1 0 0;
+}
+
+@for $i from 1 through $grid-columns {
+  .#{$prefix}col-#{$i} {
+    flex: 0 0 auto;
+    width: math.percentage(math.div($i, $grid-columns));
+  }
+} 
+
+@each $name, $size in $breakpoints {
+
+  @media (min-width: $size) {
+
+    @for $i from 1 through $grid-columns {
+
+      .#{$prefix}col-#{$name}-#{$i} {
+        flex: 0 0 auto;
+        width: math.percentage(math.div($i, $grid-columns));
+      }
+
+    }
+
+  } 
+
+} 

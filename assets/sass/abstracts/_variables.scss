@@ -1,0 +1,34 @@
+// Prefix
+$prefix: "themeic-" !default;
+$is-important: false;
+
+@function important() { 
+  @if $is-important {
+    @return !important;
+  } @else {
+    @return null;
+  }
+}
+// Grid
+$grid-columns: 12;
+$grid-gutter: 1.5rem;
+$container-width:1300px;
+
+// Breakpoints
+$breakpoints: (
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1300px
+);
+  
+// Spacing scale
+$spacers: (
+  0: var(--themeic-space-0),
+  1: var(--themeic-space-1),
+  2: var(--themeic-space-2),
+  3: var(--themeic-space-3),
+  4: var(--themeic-space-4),
+  5: var(--themeic-space-5)
+);

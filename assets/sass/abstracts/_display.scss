@@ -1,0 +1,133 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+$display-values: (
+  none,
+  block,
+  inline,
+  inline-block,
+  flex,
+  inline-flex,
+  grid
+);
+
+@each $name, $size in $breakpoints{ 
+    @media (min-width:$size){
+        @each $val in $display-values {
+            .#{$prefix}d-#{$name}-#{$val} {
+                display: #{$val} important();
+            }
+        } 
+    }
+}
+
+@each $val in $display-values {
+  .#{$prefix}d-#{$val} {
+    display: #{$val} important();
+  }
+} 
+ 
+
+$flex-directions: row, row-reverse, column, column-reverse;
+$flex-wraps: wrap, nowrap, wrap-reverse;
+$justify-content: start, end, center, between, around, evenly;
+$align-items: start, end, center, baseline, stretch;
+$align-content: start, end, center, between, around, stretch;
+$align-self: auto, start, end, center, baseline, stretch;  
+
+@function jc-value($jc) {
+  @if $jc == start { @return flex-start; }
+  @else if $jc == end { @return flex-end; }
+  @else if $jc == center { @return center; }
+  @else if $jc == between { @return space-between; }
+  @else if $jc == around { @return space-around; }
+  @else if $jc == evenly { @return space-evenly; }
+  @return null;
+}
+
+@function ai-value($ai) {
+  @if $ai == start { @return flex-start; }
+  @else if $ai == end { @return flex-end; }
+  @else { @return $ai; } // center, baseline, stretch
+}
+
+@function ac-value($ac) {
+  @if $ac == start { @return flex-start; }
+  @else if $ac == end { @return flex-end; }
+  @else if $ac == between { @return space-between; }
+  @else if $ac == around { @return space-around; }
+  @else { @return $ac; } // center, stretch
+}
+
+@function as-value($as) {
+  @if $as == start { @return flex-start; }
+  @else if $as == end { @return flex-end; }
+  @else { @return $as; }
+}
+@mixin displayhelper($dname:"") {
+
+  // Flex direction
+  @each $dir in $flex-directions {
+    .#{$prefix}flex-#{$dname}#{$dir} {
+      flex-direction: #{$dir} #{important()};
+    }
+  }
+
+  // Flex wrap
+  @each $wrap in $flex-wraps {
+    .#{$prefix}flex-#{$dname}#{$wrap} {
+      flex-wrap: #{$wrap} #{important()};
+    }
+  }
+
+  // Justify content
+  @each $jc in $justify-content {
+    .#{$prefix}justify-content-#{$dname}#{$jc} {
+      justify-content: #{jc-value($jc)} #{important()};
+    }
+  }
+
+  // Align items
+  @each $ai in $align-items {
+    .#{$prefix}align-items-#{$dname}#{$ai} {
+      align-items: #{ai-value($ai)} #{important()};
+    }
+  }
+
+  // Align content
+  @each $ac in $align-content {
+    .#{$prefix}align-content-#{$dname}#{$ac} {
+      align-content: #{ac-value($ac)} #{important()};
+    }
+  }
+
+  // Align self
+  @each $as in $align-self {
+    .#{$prefix}align-self-#{$dname}#{$as} {
+      align-self: #{as-value($as)} #{important()};
+    }
+  }
+
+  // Order
+  // @for $i from -1 through 6 { 
+  //   @if $i == -1 {
+  //     $name: "first";  
+  //   } @else if $i == 6 {
+  //     $name: "last";
+  //   } @else {
+  //     $name: $i;
+  //   }
+
+  //   .#{$prefix}order-#{$name} {
+  //     order: $i #{important()};
+  //   }
+  // }
+}
+
+@include displayhelper();
+
+// Responsive classes
+@each $name, $size in $breakpoints {
+  @media (min-width: $size) {
+    @include displayhelper(#{$name}-);
+  }
+}

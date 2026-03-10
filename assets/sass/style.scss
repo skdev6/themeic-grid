@@ -1,0 +1,32 @@
+// /*--------------------------------------------------------------
+// >>> WebWiz – AJAX Portfolio WordPress Theme
+// ----------------------------------------------------------------
+
+// [Table of Contents]
+
+// 1. Global
+// 1. Base
+// 	- Variables
+// 	- Colors
+// 	- Typography
+// 	- Links
+// 	- Forms
+// 2. Grid & Utilities
+// 2. Layouts & Components
+// 	- Buttons
+// 	- Navigation
+// 	- Header
+// 	- Page Hero
+
+
+// */
+// /*global styles*/ 
+// // @use "./base/global" as global;  
+// // /*base styles*/
+// // @use "./base/typography" as typography;
+// /*Grid & Utilities*/
+
+// sass --watch style.scss:../css/themeic-grid.css --style=compressed
+
+@use "./base/global"; 
+@use "./abstracts/index" as abstracts;   
