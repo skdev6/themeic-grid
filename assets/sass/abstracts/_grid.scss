@@ -5,8 +5,8 @@
     max-width: $container-width;
   margin-right: auto;
   margin-left: auto;
-  padding-left: calc(#{$grid-gutter} * .5);
-  padding-right: calc(#{$grid-gutter} * .5);
+  padding-left: $grid-gutter;
+  padding-right: $grid-gutter;
 }
 
 .#{$prefix}row {
@@ -17,8 +17,8 @@
 }
 
 .#{$prefix}row > * {
-  padding-left: calc(#{$grid-gutter} * .5);
-  padding-right: calc(#{$grid-gutter} * .5);
+  padding-left: $grid-gutter;
+  padding-right: $grid-gutter;
 }
 
 .#{$prefix}col {

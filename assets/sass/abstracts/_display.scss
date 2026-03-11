@@ -9,8 +9,12 @@ $display-values: (
   inline-flex,
   grid
 );
-
-@each $name, $size in $breakpoints{ 
+@each $val in $display-values {
+  .#{$prefix}d-#{$val} {
+    display: #{$val} important();
+  }
+}  
+@each $name, $size in $breakpoints{  
     @media (min-width:$size){
         @each $val in $display-values {
             .#{$prefix}d-#{$name}-#{$val} {
@@ -20,11 +24,7 @@ $display-values: (
     }
 }
 
-@each $val in $display-values {
-  .#{$prefix}d-#{$val} {
-    display: #{$val} important();
-  }
-} 
+
  
 
 $flex-directions: row, row-reverse, column, column-reverse;

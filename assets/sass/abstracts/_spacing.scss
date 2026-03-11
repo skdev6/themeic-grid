@@ -1,4 +1,5 @@
 @use "sass:map";
+@use "sass:math"; 
 @use 'variables' as *; 
 @each $key, $space in $spacers {
 
@@ -15,3 +16,36 @@
   .#{$prefix}ps-#{$key} { padding-left: $space important(); }
   .#{$prefix}pe-#{$key} { padding-right: $space important(); }
 }
+
+.#{$prefix}ml-auto{ 
+  margin-left: auto important();
+}
+.#{$prefix}mr-auto{
+  margin-right: auto important();
+}
+.#{$prefix}ml-0{
+  margin-left: 0 important();
+}
+.#{$prefix}mr-0{
+  margin-right: 0 important();
+}
+
+@each $name, $size in $breakpoints {
+
+  @media (min-width: $size) {
+
+    .#{$prefix}ml-#{$name}-0{ 
+      margin-left: 0 important();
+    }
+    .#{$prefix}mr-#{$name}-0{
+      margin-right: 0 important();
+    }
+    .#{$prefix}ml-#{$name}-auto{
+      margin-left: auto important();
+    }
+    .#{$prefix}mr-#{$name}-auto{
+      margin-right: auto important();
+    }
+  } 
+
+} 
